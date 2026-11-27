@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ isNew ? 'New Book' : 'Edit Book' }} - Community Library
+{% endblock %}
+
+{% block body %}
+    <h1>{{ isNew ? 'New Book' : 'Edit Book' }}</h1>
+
+    {{ form_start(form) }}
+    {{ form_row(form.title) }}
+    {{ form_row(form.isbn) }}
+    {{ form_row(form.summary) }}
+    {{ form_row(form.publicationDate) }}
+    {{ form_row(form.language) }}
+    {{ form_row(form.coverUrl) }}
+    {{ form_row(form.authors) }}
+    {{ form_row(form.genres) }}
+
+    {% if form.available is defined %}
+        {{ form_row(form.available) }}
+    {% endif %}
+
+    <button type="submit">
+        {{ isNew ? 'Create Book' : 'Update Book' }}
+    </button>
+    {{ form_end(form) }}
+
+    <a href="{{ path('app_book_index') }}" class="btn btn-outline-secondary">← Back to books</a>
+{% endblock %}
