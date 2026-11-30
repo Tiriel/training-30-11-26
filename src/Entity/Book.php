@@ -60,6 +60,9 @@ class Book
     #[ORM\Column(length: 255, unique: true, nullable: true)]
     private ?string $slug = null;
 
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $indexedAt = null;
+
     public function __construct()
     {
         $this->genres = new ArrayCollection();
@@ -217,4 +220,16 @@ class Book
 
     public function getSlug(): ?string { return $this->slug; }
     public function setSlug(?string $slug): static { $this->slug = $slug; return $this; }
+
+    public function getIndexedAt(): ?\DateTimeImmutable
+    {
+        return $this->indexedAt;
+    }
+
+    public function setIndexedAt(?\DateTimeImmutable $indexedAt): static
+    {
+        $this->indexedAt = $indexedAt;
+
+        return $this;
+    }
 }

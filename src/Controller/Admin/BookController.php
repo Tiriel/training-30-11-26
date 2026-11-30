@@ -4,12 +4,14 @@ namespace App\Controller\Admin;
 
 use App\Entity\Book;
 use App\Form\BookType;
+use App\Message\IndexBookMessage;
 use App\Repository\BookRepository;
 use App\Security\Permission\BookPermission;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
@@ -30,6 +32,7 @@ class BookController extends AbstractController
     public function save(
         Request $request,
         EntityManagerInterface $em,
+        MessageBusInterface $messageBus,
         ?Book $book = null, // null for new, Book for edit
     ): Response {
         // Capture new vs edit before ??= replaces the null
@@ -54,6 +57,10 @@ class BookController extends AbstractController
             }
             $em->persist($book);
             $em->flush();
+
+            if ($isNew) {
+                $messageBus->dispatch(new IndexBookMessage($book->getId()));
+            }
 
             $this->addFlash(
                 'success',
