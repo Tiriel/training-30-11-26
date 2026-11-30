@@ -4,7 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\Book;
 use App\Form\BookType;
-use App\Message\IndexBookMessage;
+use App\Messenger\Message\IndexBookMessage;
 use App\Repository\BookRepository;
 use App\Security\Permission\BookPermission;
 use Doctrine\ORM\EntityManagerInterface;

@@ -1,8 +1,8 @@
 <?php
 
-namespace App\MessageHandler;
+namespace App\Messenger\MessageHandler;
 
-use App\Message\IndexBookMessage;
+use App\Messenger\Message\IndexBookMessage;
 use App\Repository\BookRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
