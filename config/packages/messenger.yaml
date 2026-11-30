@@ -9,6 +9,12 @@ framework:
                 retry_strategy:
                     max_retries: 3
                     multiplier: 2
+            async_low:
+                dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+                options: { queue_name: low }
+                retry_strategy:
+                    max_retries: 3
+                    multiplier: 2
             failed: 'doctrine://default?queue_name=failed'
             # sync: 'sync://'
 

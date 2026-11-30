@@ -4,7 +4,7 @@ namespace App\Messenger\Message;
 
 use Symfony\Component\Messenger\Attribute\AsMessage;
 
-#[AsMessage('async')]
+#[AsMessage('async_low')]
 final class IndexBookMessage
 {
     public function __construct(
