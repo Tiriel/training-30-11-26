@@ -16,56 +16,61 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity(repositoryClass: BookRepository::class)]
 class Book
 {
+    #[Groups([BookRegistry::LIST, BookRegistry::DETAILS, ])]
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
-    #[Groups([BookRegistry::EXPORT, AuthorRegistry::DETAILS, UserRegistry::MEMBER_LOAN])]
+    #[Groups([BookRegistry::LIST, BookRegistry::DETAILS, BookRegistry::EXPORT, AuthorRegistry::DETAILS, UserRegistry::MEMBER_LOAN])]
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Title is required')]
     #[Assert\Length(min: 3, max: 255)]
     private ?string $title = null;
 
-    #[Groups([BookRegistry::EXPORT])]
+    #[Groups([BookRegistry::DETAILS, BookRegistry::EXPORT])]
     #[ORM\Column(length: 13, nullable: true)]
     #[Assert\Isbn(type: Assert\Isbn::ISBN_13, message: 'Not a valid ISBN-13')]
     private ?string $isbn = null;
 
+    #[Groups([BookRegistry::DETAILS])]
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $summary = null;
 
-    #[Groups([BookRegistry::EXPORT])]
+    #[Groups([BookRegistry::LIST, BookRegistry::DETAILS, BookRegistry::EXPORT])]
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Assert\LessThanOrEqual('today', message: 'Publication date cannot be in the future')]
     private ?\DateTimeImmutable $publicationDate = null;
 
-    #[Groups([BookRegistry::EXPORT])]
+    #[Groups([BookRegistry::LIST, BookRegistry::DETAILS, BookRegistry::EXPORT])]
     #[ORM\Column]
     private bool $available = true;
 
     #[ORM\Column(length: 2, nullable: true)]
     private ?string $language = null;
 
+    #[Groups([BookRegistry::LIST, BookRegistry::DETAILS])]
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $coverUrl = null;
 
     /**
      * @var Collection<int, Genre>
      */
+    #[Groups([BookRegistry::DETAILS])]
     #[ORM\ManyToMany(targetEntity: Genre::class, inversedBy: 'books')]
     private Collection $genres;
 
     /**
      * @var Collection<int, Author>
      */
+    #[Groups([BookRegistry::DETAILS])]
     #[ORM\ManyToMany(targetEntity: Author::class, inversedBy: 'books')]
     private Collection $authors;
 
     #[ORM\ManyToOne]
     private ?User $addedBy = null;
 
-    #[Groups([AuthorRegistry::DETAILS])]
+    #[Groups([BookRegistry::DETAILS, BookRegistry::LIST, AuthorRegistry::DETAILS])]
     #[ORM\Column(length: 255, unique: true, nullable: true)]
     private ?string $slug = null;
 

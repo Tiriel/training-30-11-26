@@ -5,3 +5,5 @@ framework:
                 name_converter: App\Serialization\Converters\HumanHeadersNameConverter
                 default_context:
                     datetime_format: 'Y-m-d'
+            api:
+                name_converter: 'serializer.name_converter.camel_case_to_snake_case'

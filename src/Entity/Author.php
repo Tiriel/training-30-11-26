@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\AuthorRepository;
 use App\Serialization\Registry\AuthorRegistry;
+use App\Serialization\Registry\BookRegistry;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -19,7 +20,7 @@ class Author
     #[ORM\Column]
     private ?int $id = null;
 
-    #[Groups([AuthorRegistry::DETAILS])]
+    #[Groups([AuthorRegistry::DETAILS, BookRegistry::DETAILS])]
     #[ORM\Column(length: 255)]
     private ?string $name = null;
 
