@@ -3,28 +3,34 @@
 namespace App\Entity;
 
 use App\Repository\AuthorRepository;
+use App\Serialization\AuthorRegistry;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: AuthorRepository::class)]
 class Author
 {
+    #[Groups([AuthorRegistry::DETAILS])]
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
+    #[Groups([AuthorRegistry::DETAILS])]
     #[ORM\Column(length: 255)]
     private ?string $name = null;
 
+    #[Groups([AuthorRegistry::DETAILS])]
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $biography = null;
 
     /**
      * @var Collection<int, Book>
      */
+    #[Groups([AuthorRegistry::DETAILS])]
     #[ORM\ManyToMany(targetEntity: Book::class, mappedBy: 'authors')]
     private Collection $books;
 

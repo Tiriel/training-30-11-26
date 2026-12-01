@@ -3,10 +3,12 @@
 namespace App\Entity;
 
 use App\Repository\BookRepository;
+use App\Serialization\AuthorRegistry;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: BookRepository::class)]
@@ -17,6 +19,7 @@ class Book
     #[ORM\Column]
     private ?int $id = null;
 
+    #[Groups([AuthorRegistry::DETAILS])]
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Title is required')]
     #[Assert\Length(min: 3, max: 255)]
@@ -57,6 +60,7 @@ class Book
     #[ORM\ManyToOne]
     private ?User $addedBy = null;
 
+    #[Groups([AuthorRegistry::DETAILS])]
     #[ORM\Column(length: 255, unique: true, nullable: true)]
     private ?string $slug = null;
 
