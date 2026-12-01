@@ -7,9 +7,11 @@ use App\Entity\Loan;
 use App\Entity\User;
 use App\Event\LoanCreatedEvent;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
-class LoanManager
+#[AsAlias]
+class LoanManager implements LoanManagerInterface
 {
     public function __construct(          // 1. Dependencies
         private EntityManagerInterface $em,

@@ -4,7 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Book;
 use App\Entity\Loan;
-use App\Loan\LoanManager;
+use App\Loan\LoanManagerInterface;
 use App\Repository\LoanRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -25,7 +25,7 @@ class LoanController extends AbstractController
 
     // POST only: borrowing changes state, never through a plain GET link
     #[Route('/new/{id}', name: 'app_loan_new', methods: ['POST'])]
-    public function new(Book $book, LoanManager $manager): Response
+    public function new(Book $book, LoanManagerInterface $manager): Response
     {
         try {
             $manager->createLoan($this->getUser(), $book);
@@ -38,7 +38,7 @@ class LoanController extends AbstractController
     }
 
     #[Route('/{id}/return', name: 'app_loan_return', methods: ['POST'])]
-    public function return(Loan $loan, LoanManager $manager): Response
+    public function return(Loan $loan, LoanManagerInterface $manager): Response
     {
         // Ownership check: users can only return their own loans
         if ($loan->getUser() !== $this->getUser()) {
