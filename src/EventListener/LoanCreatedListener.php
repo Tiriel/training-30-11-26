@@ -3,22 +3,19 @@
 namespace App\EventListener;
 
 use App\Event\LoanCreatedEvent;
-use Psr\Log\LoggerInterface;
+use App\Messenger\Message\SendLoanConfirmationEmail;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+use Symfony\Component\Messenger\MessageBusInterface;
 
 #[AsEventListener]
 readonly class LoanCreatedListener
 {
-    public function __construct(private LoggerInterface $logger) {}
+    public function __construct(private MessageBusInterface $bus) {}
 
     public function __invoke(LoanCreatedEvent $event): void
     {
-        $loan = $event->loan;
-        $this->logger->info('Loan created', [
-            'loan_id' => $loan->getId(),
-            'user'    => $loan->getUser()->getEmail(),
-            'book'    => $loan->getBook()->getTitle(),
-            'dueDate' => $loan->getDueDate()->format(\DateTimeInterface::ATOM),
-        ]);
+        $this->bus->dispatch(
+            new SendLoanConfirmationEmail($event->loan->getId())
+        );
     }
 }
