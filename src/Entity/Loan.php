@@ -4,8 +4,10 @@ namespace App\Entity;
 
 use App\Loan\LoanStatus;
 use App\Repository\LoanRepository;
+use App\Serialization\Registry\UserRegistry;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: LoanRepository::class)]
 class Loan
@@ -15,10 +17,12 @@ class Loan
     #[ORM\Column]
     private ?int $id = null;
 
+    #[Groups([UserRegistry::MEMBER_LOAN])]
     #[ORM\ManyToOne(inversedBy: 'loans')]
     #[ORM\JoinColumn(nullable: false)]
     private ?User $user = null;
 
+    #[Groups([UserRegistry::MEMBER_LOAN])]
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: false)]
     private ?Book $book = null;
@@ -26,6 +30,7 @@ class Loan
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private ?\DateTimeImmutable $loanDate = null;
 
+    #[Groups([UserRegistry::MEMBER_LOAN])]
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private ?\DateTimeImmutable $dueDate = null;
 

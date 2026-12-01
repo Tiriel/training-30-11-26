@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\BookRepository;
 use App\Serialization\Registry\AuthorRegistry;
 use App\Serialization\Registry\BookRegistry;
+use App\Serialization\Registry\UserRegistry;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -20,7 +21,7 @@ class Book
     #[ORM\Column]
     private ?int $id = null;
 
-    #[Groups([BookRegistry::EXPORT, AuthorRegistry::DETAILS])]
+    #[Groups([BookRegistry::EXPORT, AuthorRegistry::DETAILS, UserRegistry::MEMBER_LOAN])]
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Title is required')]
     #[Assert\Length(min: 3, max: 255)]
