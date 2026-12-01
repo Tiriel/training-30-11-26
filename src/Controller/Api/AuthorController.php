@@ -3,7 +3,7 @@
 namespace App\Controller\Api;
 
 use App\Entity\Author;
-use App\Serialization\AuthorRegistry;
+use App\Serialization\Registry\AuthorRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;

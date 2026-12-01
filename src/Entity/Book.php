@@ -3,7 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\BookRepository;
-use App\Serialization\AuthorRegistry;
+use App\Serialization\Registry\AuthorRegistry;
+use App\Serialization\Registry\BookRegistry;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -19,12 +20,13 @@ class Book
     #[ORM\Column]
     private ?int $id = null;
 
-    #[Groups([AuthorRegistry::DETAILS])]
+    #[Groups([BookRegistry::EXPORT, AuthorRegistry::DETAILS])]
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Title is required')]
     #[Assert\Length(min: 3, max: 255)]
     private ?string $title = null;
 
+    #[Groups([BookRegistry::EXPORT])]
     #[ORM\Column(length: 13, nullable: true)]
     #[Assert\Isbn(type: Assert\Isbn::ISBN_13, message: 'Not a valid ISBN-13')]
     private ?string $isbn = null;
@@ -32,10 +34,12 @@ class Book
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $summary = null;
 
+    #[Groups([BookRegistry::EXPORT])]
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Assert\LessThanOrEqual('today', message: 'Publication date cannot be in the future')]
     private ?\DateTimeImmutable $publicationDate = null;
 
+    #[Groups([BookRegistry::EXPORT])]
     #[ORM\Column]
     private bool $available = true;
 

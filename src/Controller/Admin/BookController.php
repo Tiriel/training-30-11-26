@@ -7,13 +7,17 @@ use App\Form\BookType;
 use App\Messenger\Message\IndexBookMessage;
 use App\Repository\BookRepository;
 use App\Security\Permission\BookPermission;
+use App\Serialization\Registry\BookRegistry;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
+use Symfony\Component\Serializer\SerializerInterface;
 
 class BookController extends AbstractController
 {
@@ -73,6 +77,19 @@ class BookController extends AbstractController
         return $this->render('admin/book/save.html.twig', [
             'form'  => $form,
             'isNew' => $isNew,
+        ]);
+    }
+
+    #[Route('/admin/books.csv', methods: ['GET'])]
+    public function export(BookRepository $books, #[Target('csv_export.serializer')] SerializerInterface $serializer): Response
+    {
+        $csv = $serializer->serialize($books->findAll(), 'csv', [
+            AbstractNormalizer::GROUPS => BookRegistry::EXPORT,
+        ]);
+
+        return new Response($csv, headers: [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="catalogue.csv"',
         ]);
     }
 }

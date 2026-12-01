@@ -1,0 +1,7 @@
+framework:
+    serializer:
+        named_serializers:
+            csv_export:
+                name_converter: App\Serialization\Converters\HumanHeadersNameConverter
+                default_context:
+                    datetime_format: 'Y-m-d'

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Serialization;
+namespace App\Serialization\Registry;
 
 enum AuthorRegistry
 {
