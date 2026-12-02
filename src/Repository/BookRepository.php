@@ -8,6 +8,7 @@ use App\Search\BookSortColumn;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
+use function Doctrine\ORM\QueryBuilder;
 
 /**
  * @extends ServiceEntityRepository<Book>
@@ -68,5 +69,15 @@ class BookRepository extends ServiceEntityRepository
 
         // Paginator handles COUNT and LIMIT correctly even with joins
         return new Paginator($qb);
+    }
+
+    public function listWithoutCover(int $limit): array
+    {
+        $qb = $this->createQueryBuilder('b');
+
+        return $qb->andWhere($qb->expr()->isNull('b.coverUrl'))
+            ->andWhere($qb->expr()->isNotNull('b.isbn'))
+            ->setMaxResults($limit)
+            ->getQuery()->getResult();
     }
 }

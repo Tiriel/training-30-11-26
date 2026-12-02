@@ -2,6 +2,7 @@
 
 namespace App\OpenLibrary;
 
+use Monolog\Attribute\WithMonologChannel;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsDecorator;
 use Symfony\Component\HttpClient\AsyncDecoratorTrait;
@@ -12,12 +13,13 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
 #[AsDecorator('open_library.covers')]
+#[WithMonologChannel('http_client')]
 final class TimingHttpClient implements HttpClientInterface
 {
     use AsyncDecoratorTrait; // provides $client, stream() and withOptions()
 
     public function __construct(
-        HttpClientInterface $client,
+        private HttpClientInterface $client,
         private LoggerInterface $logger
     ) {
     }
