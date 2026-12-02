@@ -80,4 +80,16 @@ class BookRepository extends ServiceEntityRepository
             ->setMaxResults($limit)
             ->getQuery()->getResult();
     }
+
+    /** @return list<Book> */
+    public function listUncheckedForSummary(int $limit): array
+    {
+        return $this->createQueryBuilder('book')
+            ->where('book.summary IS NULL')
+            ->andWhere('book.summaryCheckedAt IS NULL')
+            ->andWhere('book.isbn IS NOT NULL')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
 }

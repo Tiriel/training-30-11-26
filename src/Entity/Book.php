@@ -77,6 +77,9 @@ class Book
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $indexedAt = null;
 
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $summaryCheckedAt = null;
+
     public function __construct()
     {
         $this->genres = new ArrayCollection();
@@ -243,6 +246,18 @@ class Book
     public function setIndexedAt(?\DateTimeImmutable $indexedAt): static
     {
         $this->indexedAt = $indexedAt;
+
+        return $this;
+    }
+
+    public function getSummaryCheckedAt(): ?\DateTimeImmutable
+    {
+        return $this->summaryCheckedAt;
+    }
+
+    public function setSummaryCheckedAt(?\DateTimeImmutable $summaryCheckedAt): static
+    {
+        $this->summaryCheckedAt = $summaryCheckedAt;
 
         return $this;
     }
