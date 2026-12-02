@@ -17,7 +17,7 @@ framework:
                     User-Agent: 'SensioLabs-Training/1.0 (contact@sensiolabs.com)'
                 timeout: 5
 
-    #esi: true
+    esi: true
     #fragments: true
 
 when@test:

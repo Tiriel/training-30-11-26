@@ -9,6 +9,7 @@ use App\Search\BookSearchCriteria;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\Cache;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -37,6 +38,7 @@ final class BookController extends AbstractController
     }
 
     // {slug:book}: the EntityValueResolver looks the Book up by its slug column (automatic 404)
+    #[Cache(maxage: 300, public: true, lastModified: 'book.getUpdatedAt()')]
     #[Route('/books/{slug:book}', name: 'app_book_show', methods: ['GET'])]
     public function show(Book $book): Response
     {

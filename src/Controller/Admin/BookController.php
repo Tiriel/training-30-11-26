@@ -59,6 +59,7 @@ class BookController extends AbstractController
             if ($isNew) {
                 $book->setAddedBy($this->getUser());
             }
+            $book->setUpdatedAt(new \DateTimeImmutable());
             $em->persist($book);
             $em->flush();
 

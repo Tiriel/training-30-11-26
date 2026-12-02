@@ -1,0 +1,8 @@
+<h3>Latest books:</h3>
+<ul>
+{% for book in latest %}
+    <li>{{ book.title }} - {{ book.authors|map(a => a.name)|join(', ') }}</li>
+{% else %}
+    <li>No books available</li>
+{% endfor %}
+</ul>
