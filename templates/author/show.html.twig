@@ -11,7 +11,7 @@
             <p class="biography">{{ author.biography|nl2br }}</p>
         {% endif %}
 
-        <h2>Books ({{ author.books|length }})</h2>
+        <h2>Books ({{ bookCount }})</h2>
         {% if author.books is empty %}
             <p>No books yet.</p>
         {% else %}

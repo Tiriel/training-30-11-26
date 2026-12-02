@@ -8,6 +8,7 @@ use App\Messenger\Message\IndexBookMessage;
 use App\Repository\BookRepository;
 use App\Security\Permission\BookPermission;
 use App\Serialization\Registry\BookRegistry;
+use App\Stats\AuthorStats;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Target;
@@ -37,6 +38,7 @@ class BookController extends AbstractController
         Request $request,
         EntityManagerInterface $em,
         MessageBusInterface $messageBus,
+        AuthorStats $authorStats,
         ?Book $book = null, // null for new, Book for edit
     ): Response {
         // Capture new vs edit before ??= replaces the null
@@ -65,6 +67,10 @@ class BookController extends AbstractController
 
             if ($isNew) {
                 $messageBus->dispatch(new IndexBookMessage($book->getId()));
+
+                foreach ($book->getAuthors() as $author) {
+                    $authorStats->forget($author);
+                }
             }
 
             $this->addFlash(

@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Author;
 use App\Entity\Book;
 use App\Search\BookSearchCriteria;
 use App\Search\BookSortColumn;
@@ -100,5 +101,16 @@ class BookRepository extends ServiceEntityRepository
             ->setMaxResults(5)
             ->getQuery()
             ->getResult();
+    }
+
+    public function getBookCount(Author $author): int
+    {
+        $qb = $this->createQueryBuilder('b');
+
+        return $qb->select($qb->expr()->count('b.id'))
+            ->andWhere($qb->expr()->isMemberOf(':author', 'b.authors'))
+            ->setParameter('author', $author->getId())
+            ->getQuery()
+            ->getSingleScalarResult();
     }
 }
