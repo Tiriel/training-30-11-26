@@ -5,6 +5,13 @@ framework:
     # Note that the session will be started ONLY if you read or write from it.
     session: true
 
+    http_client:
+        scoped_clients:
+            open_library.covers:
+                base_uri: '%env(OPENLIBRARY_COVERS_URI)%'
+                headers:
+                    User-Agent: 'CommunityLibrary/1.0'
+
     #esi: true
     #fragments: true
 
