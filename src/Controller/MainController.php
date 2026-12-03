@@ -25,4 +25,10 @@ class MainController extends AbstractController
     {
         return $this->render('main/contact.html.twig');
     }
+
+    #[Route('/😊', name: 'app_main_emoji', methods: ['GET'])]
+    public function emoji(): Response
+    {
+        return $this->render('main/emoji.html.twig');
+    }
 }

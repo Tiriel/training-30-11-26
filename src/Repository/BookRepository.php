@@ -4,9 +4,11 @@ namespace App\Repository;
 
 use App\Entity\Author;
 use App\Entity\Book;
+use App\Entity\Loan;
 use App\Search\BookSearchCriteria;
 use App\Search\BookSortColumn;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
 use function Doctrine\ORM\QueryBuilder;
@@ -112,5 +114,17 @@ class BookRepository extends ServiceEntityRepository
             ->setParameter('author', $author->getId())
             ->getQuery()
             ->getSingleScalarResult();
+    }
+
+    /** @return list<Book> */
+    public function listPopular(int $limit = 10): array
+    {
+        return $this->createQueryBuilder('book')
+            ->addSelect('COUNT(loan) AS HIDDEN loanCount')
+            ->leftJoin(Loan::class, 'loan', Join::WITH, 'loan.book = book')
+            ->groupBy('book.id')
+            ->orderBy('loanCount', 'DESC')
+            ->setMaxResults($limit)
+            ->getQuery()->getResult();
     }
 }

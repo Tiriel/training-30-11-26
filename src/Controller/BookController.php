@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Dto\PopularBook;
 use App\Entity\Book;
 use App\Repository\BookRepository;
 use App\Repository\GenreRepository;
@@ -12,6 +13,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\Cache;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\Cache\ItemInterface;
+use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
 final class BookController extends AbstractController
 {
@@ -45,5 +48,31 @@ final class BookController extends AbstractController
         return $this->render('book/show.html.twig', [
             'book' => $book,
         ]);
+    }
+
+    #[Route('/books/popular', name: 'app_book_popular', priority: 1)]
+    public function popular(
+        BookRepository $bookRepository,
+        TagAwareCacheInterface $cache,
+    ): Response
+    {
+        $limit = 10;
+
+        $popular = $cache->get(
+            "books.popular.{$limit}",
+            function (ItemInterface $item) use ($bookRepository, $limit): array {
+                $item->expiresAfter(3600);
+                $item->tag('popular-books');
+
+                return array_map(
+                    fn (Book $book) => new PopularBook(
+                        $book->getId(), $book->getSlug(), $book->getTitle(), $book->isAvailable(),
+                    ),
+                    $bookRepository->listPopular($limit),
+                );
+            }
+        );
+
+        return $this->render('book/popular.html.twig', ['popular' => $popular]);
     }
 }

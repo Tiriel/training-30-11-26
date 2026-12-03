@@ -18,7 +18,8 @@ framework:
                 timeout: 5
 
     esi: true
-    #fragments: true
+    fragments: true
+    http_cache: { enabled: true }
 
 when@test:
     framework:
