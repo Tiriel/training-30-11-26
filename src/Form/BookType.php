@@ -5,6 +5,7 @@ namespace App\Form;
 use App\Entity\Author;
 use App\Entity\Book;
 use App\Entity\Genre;
+use App\Form\DataTransformer\IsbnTransformer;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
@@ -18,6 +19,10 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class BookType extends AbstractType
 {
+    public function __construct(
+        private readonly IsbnTransformer $isbnTransformer,
+    ) {}
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -52,6 +57,9 @@ class BookType extends AbstractType
                 'multiple' => true,
             ])
         ;
+
+        $builder->get('isbn')
+            ->addModelTransformer($this->isbnTransformer);
 
         // The field only exists if the user has the permission: hiding the form_row in Twig
         // is not enough (form_end would render the remaining field, and it would stay submittable)
