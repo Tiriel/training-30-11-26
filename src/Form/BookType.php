@@ -34,6 +34,7 @@ class BookType extends AbstractType
             ])
             ->add('summary', TextareaType::class, [
                 'required' => false,
+                'max_chars' => 2000
             ])
             ->add('publicationDate', DateType::class, [
                 'widget' => 'single_text',
