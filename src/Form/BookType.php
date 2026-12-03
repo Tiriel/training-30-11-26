@@ -8,6 +8,7 @@ use App\Entity\Genre;
 use App\Form\DataTransformer\IsbnTransformer;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Event\PreSetDataEvent;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\LanguageType;
@@ -15,6 +16,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\UrlType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class BookType extends AbstractType
@@ -57,6 +59,17 @@ class BookType extends AbstractType
                 'multiple' => true,
             ])
         ;
+
+        $builder->addEventListener(FormEvents::PRE_SET_DATA, function (PreSetDataEvent $event): void {
+            if (null === $event->getData()?->getId()) {
+                return;
+            }
+
+            $event->getForm()->add('isbn', TextType::class, [
+                'disabled' => true,
+                'help' => 'Summaries were fetched for this ISBN.',
+            ]);
+        });
 
         $builder->get('isbn')
             ->addModelTransformer($this->isbnTransformer);
