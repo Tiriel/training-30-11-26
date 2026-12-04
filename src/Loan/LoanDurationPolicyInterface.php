@@ -2,9 +2,10 @@
 
 namespace App\Loan;
 
-use App\Entity\User;
+use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
+#[AutoconfigureTag]
 interface LoanDurationPolicyInterface
 {
-    public function getDurationDays(User $user): int;
+    public function getDurationDays(): int;
 }

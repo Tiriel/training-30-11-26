@@ -16,7 +16,7 @@ class LoanManager implements LoanManagerInterface
     public function __construct(          // 1. Dependencies
         private EntityManagerInterface $em,
         private EventDispatcherInterface $events,
-        private LoanDurationPolicyInterface $policy,
+        private LoanDurationPolicyResolver $resolver,
     ) {}
 
     public function createLoan(User $user, Book $book): Loan  // 2. Domain verb
@@ -29,8 +29,7 @@ class LoanManager implements LoanManagerInterface
         // A single "now": loanDate and dueDate start from the same instant
         $now = new \DateTimeImmutable();
 
-        // The policy (picked via #[AsAlias]) decides the duration based on the user
-        $duration = $this->policy->getDurationDays($user);
+        $duration = $this->resolver->forMember($user)->getDurationDays();
 
         $loan = (new Loan())
             ->setUser($user)
