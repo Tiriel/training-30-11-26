@@ -8,7 +8,11 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 class OpenLibraryClient
 {
     public function __construct(
-        private HttpClientInterface $httpClient
+        private HttpClientInterface $httpClient,
+        /**
+         * @param iterable<SummaryProcessorInterface> $processors
+         */
+        private iterable $processors,
     ) {
     }
 
@@ -26,8 +30,11 @@ class OpenLibraryClient
                     $response->cancel();
                 } elseif (200 === $response->getStatusCode() && $chunk->isLast()) {
                     $description = $response->toArray()['description'] ?? null;
-                    yield $response->getInfo('user_data') => is_array($description)
-                        ? ($description['value'] ?? null) : $description;
+                    $summary = is_array($description) ? ($description['value'] ?? null) : $description;
+
+                    yield $response->getInfo('user_data') => null === $summary
+                        ? null
+                        : $this->process($summary);
                 }
             } catch (TransportExceptionInterface) {
                 $response->cancel();
@@ -57,5 +64,14 @@ class OpenLibraryClient
         }
 
         return array_filter($workKeys);
+    }
+
+    private function process(string $summary): string
+    {
+        foreach ($this->processors as $processor) {
+            $summary = $processor->process($summary);
+        }
+
+        return $summary;
     }
 }
