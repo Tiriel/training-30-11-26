@@ -24,12 +24,15 @@ final class AcmeOpenLibraryBundle extends AbstractBundle
                 'headers' => ['User-Agent' => $config['user_agent']],
                 'timeout' => $config['timeout'],
             ]]);
+
+        $container->registerForAutoconfiguration(SummaryProcessorInterface::class)
+            ->addTag('acme_open_library.summary_processor');
+
         $container->parameters()->set('acme_open_library.processors', $config['processors']);
     }
 
     public function build(ContainerBuilder $container): void
     {
-        $container->addCompilerPass(new AutoconfigureSummaryProcessorPass());
         $container->addCompilerPass(new SummaryProcessorPass());
     }
 
