@@ -11,11 +11,6 @@ framework:
                 base_uri: '%env(OPENLIBRARY_COVERS_URI)%'
                 headers:
                     User-Agent: 'CommunityLibrary/1.0'
-            open_library.client:
-                base_uri: '%env(OPENLIBRARY_BASE_URI)%'
-                headers:
-                    User-Agent: 'SensioLabs-Training/1.0 (contact@sensiolabs.com)'
-                timeout: 5
 
     esi: true
     fragments: true

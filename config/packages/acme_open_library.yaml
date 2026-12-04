@@ -1,0 +1,3 @@
+acme_open_library:
+    base_uri: 'https://openlibrary.org/'
+    user_agent: 'SensioLabs-Training/1.0 (contact@sensiolabs.com)'
