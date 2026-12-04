@@ -2,17 +2,14 @@
 
 namespace App\Command;
 
+use Acme\OpenLibraryBundle\OpenLibraryClient;
 use App\Entity\Book;
-use App\OpenLibrary\OpenLibraryClient;
 use App\Repository\BookRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Command\LockableTrait;
-use Symfony\Component\Console\Style\SymfonyStyle;
-use Symfony\Component\DependencyInjection\Attribute\Target;
-use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 #[AsCommand(
     name: 'app:books:enrich',

@@ -7,6 +7,7 @@
         "php": ">=8.4",
         "ext-ctype": "*",
         "ext-iconv": "*",
+        "acme/open-library-bundle": "@dev",
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/doctrine-migrations-bundle": "^4.0",
         "doctrine/orm": "^3.8",
@@ -107,5 +108,10 @@
         "symfony/stopwatch": "8.1.*",
         "symfony/web-profiler-bundle": "8.1.*",
         "zenstruck/foundry": "^2.9"
-    }
+    },
+    "repositories": [{
+        "name": "open-library",
+        "type": "path",
+        "url": "./acme/open-library-bundle"
+    }]
 }

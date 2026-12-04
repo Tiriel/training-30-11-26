@@ -4,8 +4,31 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "308745ecbe4068eca351c642bbef6de0",
+    "content-hash": "67b9c79f0cd5f89ac954fb1d35fe7c96",
     "packages": [
+        {
+            "name": "acme/open-library-bundle",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "./acme/open-library-bundle",
+                "reference": "d063ea9f115f96e491bf04726875b7b9c727f520"
+            },
+            "require": {
+                "php": ">=8.4",
+                "symfony/framework-bundle": "^8.0",
+                "symfony/http-client-contracts": "^3.6"
+            },
+            "type": "symfony-bundle",
+            "autoload": {
+                "psr-4": {
+                    "Acme\\OpenLibraryBundle\\": "src/"
+                }
+            },
+            "transport-options": {
+                "relative": true
+            }
+        },
         {
             "name": "composer/semver",
             "version": "3.6.0",
@@ -10486,7 +10509,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "acme/open-library-bundle": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

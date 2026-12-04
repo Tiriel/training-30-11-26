@@ -1,15 +1,14 @@
 <?php
 
-namespace App\OpenLibrary;
+namespace Acme\OpenLibraryBundle;
 
-use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class OpenLibraryClient
 {
     public function __construct(
-        #[Target('open_library.client')] private HttpClientInterface $httpClient
+        private HttpClientInterface $httpClient
     ) {
     }
 

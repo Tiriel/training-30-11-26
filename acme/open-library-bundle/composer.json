@@ -1,0 +1,14 @@
+{
+    "name": "acme/open-library-bundle",
+    "type": "symfony-bundle",
+    "autoload": {
+        "psr-4": {
+            "Acme\\OpenLibraryBundle\\": "src/"
+        }
+    },
+    "require": {
+        "php": ">=8.4",
+        "symfony/dependency-injection": "^8.0",
+        "symfony/http-client-contracts": "^3.6"
+    }
+}

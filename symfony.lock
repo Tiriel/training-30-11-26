@@ -1,4 +1,7 @@
 {
+    "acme/open-library-bundle": {
+        "version": "dev-main"
+    },
     "doctrine/deprecations": {
         "version": "1.2",
         "recipe": {
