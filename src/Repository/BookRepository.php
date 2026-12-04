@@ -127,4 +127,40 @@ class BookRepository extends ServiceEntityRepository
             ->setMaxResults($limit)
             ->getQuery()->getResult();
     }
+
+    public function listSharingAuthors(Book $book, int $limit): array
+    {
+        $qb = $this->createQueryBuilder('b');
+
+        return $qb->innerJoin('b.authors', 'a')
+            ->addSelect('COUNT(a.id) AS HIDDEN shared')
+            ->andwhere($qb->expr()->in('a', ':authors'))
+            ->andwhere($qb->expr()->neq('b', ':book'))
+            ->setParameter('authors', $book->getAuthors())
+            ->setParameter('book', $book)
+            ->groupBy('b.id')
+            ->orderBy('shared', 'DESC')
+            ->addOrderBy('b.title', 'ASC')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function listSharingGenres(Book $book, int $limit): array
+    {
+        $qb = $this->createQueryBuilder('b');
+
+        return $qb->innerJoin('b.genres', 'g')
+            ->addSelect('COUNT(g.id) AS HIDDEN shared')
+            ->andwhere($qb->expr()->in('g', ':genres'))
+            ->andwhere($qb->expr()->neq('b', ':book'))
+            ->setParameter('genres', $book->getGenres())
+            ->setParameter('book', $book)
+            ->groupBy('b.id')
+            ->orderBy('shared', 'DESC')
+            ->addOrderBy('b.title', 'ASC')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
 }

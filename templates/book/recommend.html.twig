@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Books — Community Library{% endblock %}
+
+{% block body %}
+    <h1>Your recommendations ({{ books|length }} books)</h1>
+
+    <div class="listing-layout">
+        <aside class="listing-sidebar">
+            <h2>Filter</h2>
+        </aside>
+
+        <section class="listing-main">
+
+            {# ── Sort bar ── #}
+            <div class="sort-bar">
+            </div>
+
+            {# ── Book grid ── #}
+            <div class="book-grid">
+                {% for book in books %}
+                    <div class="book-card">
+                        <h2>
+                            <a href="{{ path('app_book_show', {slug: book.slug}) }}">
+                                {{ book.title }}
+                            </a>
+                        </h2>
+                        <p>
+                            {{ book.authors|map(a => a.name)|join(', ') }}
+                            {% if book.publicationDate %}&mdash; {{ book.publicationDate|date('Y') }}{% endif %}
+                        </p>
+                        {% if is_granted('ROLE_USER') %}
+                            {% if book.available %}
+                                <form method="POST" action="{{ path('app_loan_new', {id: book.id}) }}">
+                                    <button type="submit" class="btn">Borrow</button>
+                                </form>
+                            {% else %}
+                                <span class="muted">Currently on loan</span>
+                            {% endif %}
+                        {% endif %}
+
+                        {% if is_granted('book.edit_details', book) %}
+                            <a href="{{ path('app_admin_book_edit', {id: book.id}) }}" class="btn btn-outline-secondary">Edit</a>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <p>No books found.</p>
+                {% endfor %}
+            </div>
+
+            <nav class="pagination">
+            </nav>
+
+        </section>
+    </div>
+{% endblock %}

@@ -12,6 +12,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\Cache;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
@@ -74,5 +75,20 @@ final class BookController extends AbstractController
         );
 
         return $this->render('book/popular.html.twig', ['popular' => $popular]);
+    }
+
+    #[Route('/books/recommend/{type<genre|author|popular>}/{slug:book?}', name: 'app_book_recommend', methods: ['GET'])]
+    public function recommend(BookRepository $repository, string $type, ?Book $book = null): Response
+    {
+        $books = match ($type) {
+            'genre' => $repository->listSharingGenres($book, 10),
+            'author' => $repository->listSharingAuthors($book, 10),
+            'popular' => $repository->listPopular(),
+            default => throw new NotFoundHttpException()
+        };
+
+        return $this->render('book/recommend.html.twig', [
+            'books' => $books
+        ]);
     }
 }

@@ -7,6 +7,7 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    app.recommendations.per_source: 10
 
 services:
     # default configuration for services in *this* file
@@ -25,3 +26,18 @@ services:
     App\Loan\LoanDurationPolicyInterface:
         factory: ['@App\Loan\LoanDurationPolicyFactory', 'create']
         arguments: ['%env(LOAN_POLICY)%']
+
+    app.recommender:
+        abstract: true
+        arguments:
+            - '@App\Repository\BookRepository'
+            - '%app.recommendations.per_source%'
+
+    App\Recommendation\SameGenreRecommender:
+        parent: app.recommender
+
+    App\Recommendation\SameAuthorRecommender:
+        parent: app.recommender
+
+    App\Recommendation\PopularRecommender:
+        parent: app.recommender
